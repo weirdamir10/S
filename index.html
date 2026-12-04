@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Sam</title>
+<style>
+:root{color-scheme:dark;--bg:#050816;--tx:#f3efff;--mu:#a9a6c9;--ac:#ffd36b;--pk:#ff8fb8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+canvas#sky{touch-action:none;position:fixed;inset:0;width:100%;height:100%}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+.scr.on{display:flex}#s0.on{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 24px);background:linear-gradient(#050816b0,#0000 28%,#0000 56%,#050816e8)}#s0 p{font-size:.95rem}#c3d{touch-action:none;cursor:grab}
+h1{font-size:clamp(2rem,8vw,3.6rem);margin:0;color:var(--ac);text-shadow:0 0 24px #ffd36b66}
+p{max-width:34rem;line-height:1.55;margin:0;color:var(--tx)}small,.mu{color:var(--mu)}
+a{color:var(--pk)}
+button{font:inherit;font-size:1.05rem;padding:12px 26px;border-radius:99px;border:1px solid var(--ac);background:#ffd36b22;color:var(--ac);cursor:pointer}
+button:hover{background:#ffd36b44}
+input{font:inherit;padding:12px 16px;border-radius:12px;border:1px solid var(--mu);background:#0008;color:var(--tx);width:min(90vw,24rem);text-align:center}
+#hud{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 10px);text-align:center;pointer-events:none;padding:0 16px;z-index:3}
+#msg{display:inline-block;background:#050816cc;border:1px solid #ffffff22;border-radius:14px;padding:10px 16px;max-width:32rem;font-size:.98rem;min-height:1em}
+#hint{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;color:var(--mu);font-size:.9rem;pointer-events:none}
+#sky-ui{display:none}#sky-ui.on{display:block}
+/* cake */
+.stage{perspective:900px;height:300px;width:260px;position:relative}
+.cake{position:absolute;inset:0;transform:rotateX(-14deg);transform-style:preserve-3d;animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:rotateX(-14deg) translateY(-6px)}}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:0 0 50%/0 0 22px 22px;background:linear-gradient(90deg,var(--c2),var(--c1) 35%,var(--c1) 60%,var(--c2))}
+.tier::before{content:"";position:absolute;left:0;right:0;top:-18px;height:36px;border-radius:50%;background:var(--c3);box-shadow:inset 0 -4px 8px #0002}
+.tier::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-radial-gradient(circle at 10px 0,#fff 0 9px,transparent 10px 20px);opacity:.9;border-radius:0}
+.t1{width:250px;height:70px;bottom:20px;--c1:#ff9cc2;--c2:#d9648f;--c3:#ffd0e2}
+.t2{width:180px;height:62px;bottom:90px;--c1:#ffe08a;--c2:#d9a93d;--c3:#fff1c0}
+.t3{width:110px;height:56px;bottom:152px;--c1:#b9a2ff;--c2:#7f66d6;--c3:#e0d6ff}
+.plate{position:absolute;bottom:-2px;left:50%;width:290px;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#fff,#bbb);opacity:.85}
+.can{position:absolute;bottom:196px;width:9px;height:34px;background:repeating-linear-gradient(45deg,#fff 0 5px,#4fc3f7 5px 10px);border-radius:3px;z-index:2}
+.fl{position:absolute;left:50%;top:-22px;width:12px;height:20px;margin-left:-6px;background:radial-gradient(ellipse at 50% 70%,#fff6c4,#ffb02e 55%,#ff5a1f);border-radius:50% 50% 50% 50%/70% 70% 30% 30%;box-shadow:0 0 18px 6px #ffb02e88;animation:fk .25s infinite alternate;transition:opacity .6s}
+@keyframes fk{to{transform:scale(1.1,.9) rotate(4deg)}}
+.out .fl{opacity:0;animation:none}
+.sm{position:absolute;left:50%;top:-30px;width:6px;height:6px;border-radius:50%;background:#fff6;opacity:0}
+.out .sm{animation:sm 2.2s ease-out}
+@keyframes sm{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-70px) scale(5)}}
+#smile{font-size:clamp(2.4rem,10vw,4.4rem);color:var(--ac);animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style></head><body>
+<canvas id="sky"></canvas>
+
+<section class="scr on" id="s0">
+ <small>5 · 12</small>
+ <h1>Happy Birthday, Sam</h1><div style="flex:1"></div>
+ <p>On the 5th of December 2004, NASA’s Astronomy Picture of the Day showed a long, glittering chain of stars called <b>Kemble’s Cascade</b>, in the constellation Camelopardalis.</p>
+ <p class="mu">I rebuilt that night sky for you. The sky is huge, and somewhere in it a trail of hidden stars leads to one that shines just for you. Ready for the journey?</p>
+ <button id="go">Begin the journey</button>
+ <small>Source: <a href="https://apod.nasa.gov/apod/ap041205.html" target="_blank" rel="noopener">NASA APOD, 2004 December 5</a></small>
+</section>
+
+<div id="sky-ui"><div id="hud"><span id="msg">Drag the sky to travel. Find the first hidden star…</span></div><div id="hint">Drag to travel across the sky. Three hidden stars spell something… then one star is yours.</div></div>
+
+<section class="scr" id="s1">
+ <h1>That’s your star, Sam</h1>
+ <p>Out of all the stars in that 2004 sky, this is the one that never stops shining for you. Now close your eyes, and make a wish.</p>
+ <input id="wish" placeholder="(Type your wish here, or keep it secret)" maxlength="80">
+ <button id="wd">I made my wish</button>
+</section>
+
+<section class="scr" id="s2">
+ <h1 id="ct">Your cake</h1>
+ <div id="c3d"></div><div class="stage" id="stg" style="display:none"><div class="cake" id="cake">
+  <div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
+</div></div>
+ <p id="cp" class="mu">Take a deep breath, then blow out the candles.</p>
+ <div class="row" id="br"><button id="blow">Blow</button><button id="mic">Use microphone</button></div>
+ <div id="smile" style="display:none">Now… smile, Sam</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('sky'),cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2);
+var stars=[],cascade=[],goals=[],bursts=[],mx=-999,my=-999,mode='intro',found=false,gi=0,letters='SAM';
+var segs=[],rev=false,revT=0,sparks=[],tNow=0;
+var WW,WH,OX,OY,camX=0,camY=0,drag=false,px0,py0,moved=0,last=0;
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);build()}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function build(){
+ WW=W*3.2;WH=H*2.6;OX=WW/2-W/2;OY=WH/2-H/2;
+ stars=[];for(var i=0;i<900;i++)stars.push({x:rnd(0,WW),y:rnd(0,WH),r:rnd(.3,1.6),p:rnd(0,6.3)});
+ cascade=[];var n=20,x0=OX+W*.1,y0=OY+H*.72,x1=OX+W*.9,y1=OY+H*.3;
+ for(var i=0;i<n;i++){var f=i/(n-1);cascade.push({x:x0+(x1-x0)*f+Math.sin(i*1.7)*10,y:y0+(y1-y0)*f+Math.cos(i*2.3)*10,r:rnd(1.4,2.8),p:i})}
+ cascade.cluster={x:OX+W*.2,y:OY+H*.82};
+ goals=[{x:WW*.1,y:WH*.14},{x:WW*.9,y:WH*.2},{x:WW*.84,y:WH*.9},{x:WW*.1,y:WH*.88}];
+ camX=OX;camY=OY
+}
+var facts=["Kemble’s Cascade is about 20 stars that only look like a line from Earth.","That glow is NGC 1502, an open cluster of stars.","These stars aren’t related, they just line up from where we stand.","Named after Lucian Kemble, a sky-loving friar-turned-astronomer.","The chain stretches over five full moons across the sky.","Camelopardalis means ‘giraffe’. A giraffe up there!","Not this one… but keep exploring ","A lovely star, but not yours yet."];
+function say(s){document.getElementById('msg').textContent=s}
+function L(){return [0,1,2].map(function(i){return i<gi?letters[i]:'_'}).join('')+' · '}
+function dirTo(g){var vx=g.x-(camX+W/2),vy=g.y-(camY+H/2),s='';if(vy<-H*.4)s+='north';else if(vy>H*.4)s+='south';if(vx<-W*.4)s+=(s?'-':'')+'west';else if(vx>W*.4)s+=(s?'-':'')+'east';return s?'far to the '+s:'very near'}
+function glow(x,y,r,c,a){var g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.3);cx.fill()}
+function draw(ts){
+ tNow=ts/1000;var t=ts/1000,K=mode==='intro'?2.2:1,gl=goals[gi];cx.clearRect(0,0,W,H);
+ var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02030c');g.addColorStop(1,'#101a45');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ if(mode==='found'&&gl){camX+=(gl.x-W/2-camX)*.04;camY+=(gl.y-H/2-camY)*.04}
+ if(mode==='sky'&&gi===3&&!rev&&gl&&Math.hypot(camX+W/2-gl.x,camY+H/2-gl.y)<Math.min(W,H)*.5){rev=true;revT=t;sparks=[];for(var i=0;i<90;i++)sparks.push({a:rnd(0,6.28),r:rnd(180,520),s:rnd(1,2.6)});bursts.push({x:gl.x,y:gl.y,t:t});say('Something is gathering all the light around it…')}
+ cx.save();cx.translate(-camX,-camY);
+ for(var i=0;i<9;i++)glow(OX+W*i/8,OY+H*(.95-.75*i/8),W*.28,'120,130,230',mode==='intro'?.07:.04);
+ for(var i=0;i<stars.length;i++){var s=stars[i];if(s.x<camX-5||s.x>camX+W+5||s.y<camY-5||s.y>camY+H+5)continue;cx.globalAlpha=.45+.4*Math.sin(t*1.5+s.p);cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()}
+ cx.globalAlpha=1;
+ cx.strokeStyle='rgba(180,200,255,.18)';cx.lineWidth=1;cx.beginPath();cascade.forEach(function(c,i){i?cx.lineTo(c.x,c.y):cx.moveTo(c.x,c.y)});cx.stroke();
+ cascade.forEach(function(c){glow(c.x,c.y,c.r*3*K,'200,220,255',.6+.3*Math.sin(t*2+c.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(c.x,c.y,c.r*K*.8,0,6.3);cx.fill()});
+ var cl=cascade.cluster;glow(cl.x,cl.y,mode==='intro'?80:34,'255,150,170',.4);
+ for(var k=0;k<14;k++){cx.fillStyle='#ffe';cx.beginPath();cx.arc(cl.x+Math.sin(k*5.1)*18,cl.y+Math.cos(k*3.7)*14,1.2,0,6.3);cx.fill()}
+ if(mode==='intro'){cx.fillStyle='rgba(255,255,255,.85)';cx.font='italic 16px Georgia, serif';cx.textAlign='center';cx.fillText('Kemble’s Cascade',cascade[10].x,cascade[10].y-26);cx.fillText('NGC 1502',cl.x+10,cl.y+54);cx.fillText('NASA · 5 December 2004',OX+W/2,OY+H*.5+8);cx.textAlign='start'}
+ segs.forEach(function(sg){var p=Math.min(1,(t-sg.t0)/3.5),dx=sg.b.x-sg.a.x,dy=sg.b.y-sg.a.y,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,n=Math.floor(len/24*p);
+  for(var i=0;i<=n;i++){var f=i*24/len,o=Math.sin(f*Math.PI)*len*.07,x=sg.a.x+dx*f+nx*o,y=sg.a.y+dy*f+ny*o;if(x<camX-20||x>camX+W+20||y<camY-20||y>camY+H+20)continue;var al=.35+.35*Math.sin(t*4+i);glow(x,y,7,'255,225,150',al);cx.fillStyle='rgba(255,245,210,'+al+')';cx.beginPath();cx.arc(x,y,1.4,0,6.3);cx.fill()}
+  if(p<1){var f=p,o=Math.sin(f*Math.PI)*len*.07;glow(sg.a.x+dx*f+nx*o,sg.a.y+dy*f+ny*o,26,'255,235,170',.9)}});
+ if((mode==='sky'||mode==='found')&&gl){
+  var fin=gi===3,d=Math.hypot(mx+camX-gl.x,my+camY-gl.y),w=mx>0?Math.max(0,1-d/500):0;
+  if(!fin){glow(gl.x,gl.y,9+w*60,'180,230,255',.25+w*.7);cx.fillStyle='#e6f6ff';cx.beginPath();cx.arc(gl.x,gl.y,2.5+w*3,0,6.3);cx.fill()}
+  else if(rev){var p=Math.min(1,(t-revT)/3.2),e=1-Math.pow(1-p,3);
+   if(p<1)sparks.forEach(function(s){var r=s.r*(1-e),x=gl.x+Math.cos(s.a+e*2)*r,y=gl.y+Math.sin(s.a+e*2)*r;cx.fillStyle='rgba(255,230,160,'+(.3+.7*e)+')';cx.beginPath();cx.arc(x,y,s.s,0,6.3);cx.fill()});
+   var sz=(found?26:18)*e;glow(gl.x,gl.y,40+e*(found?200:110),'255,215,110',.35+.4*e);
+   cx.save();cx.translate(gl.x,gl.y);cx.rotate(-1.57+(1-e)*3);cx.fillStyle='#fff3c4';cx.shadowColor='#ffd36b';cx.shadowBlur=30;cx.beginPath();for(var i=0;i<10;i++){var rr=i%2?sz*.45:sz*(1+.06*Math.sin(t*3));cx.lineTo(Math.cos(i*Math.PI/5)*rr,Math.sin(i*Math.PI/5)*rr)}cx.closePath();cx.fill();cx.shadowBlur=0;
+   if(p>=1){cx.strokeStyle='rgba(255,230,150,.75)';for(var i=0;i<12;i++){cx.rotate(.5236);cx.beginPath();cx.moveTo(sz*1.2,0);cx.lineTo(sz*2.4+14*Math.sin(t*3+i),0);cx.stroke()}}cx.restore();
+   if(found){cx.fillStyle='#ffe9a8';cx.font='italic 28px Georgia, serif';cx.textAlign='center';cx.fillText('Sam',gl.x,gl.y+90);cx.textAlign='start'}}
+ }
+ bursts=bursts.filter(function(b){return t-b.t<1.6});
+ bursts.forEach(function(b){var a=t-b.t;cx.strokeStyle='rgba(255,230,150,'+(1-a/1.6)+')';cx.lineWidth=2;cx.beginPath();cx.arc(b.x,b.y,a*160,0,6.3);cx.stroke()});
+ cx.restore();
+ if(mx>0&&mode==='sky')glow(mx,my,50,'255,255,255',.08);
+ if(mode==='sky'||mode==='found'){var mw=100,mh=mw*WH/WW,x=W-mw-12,y=H-mh-44;cx.fillStyle='rgba(5,8,22,.7)';cx.fillRect(x,y,mw,mh);cx.strokeStyle='rgba(255,255,255,.3)';cx.strokeRect(x,y,mw,mh);
+  cx.fillStyle='#9fb4ff';cx.fillRect(x+(OX+W/2)/WW*mw-2,y+(OY+H/2)/WH*mh-2,4,4);
+  for(var i=0;i<gi;i++){cx.fillStyle='#ffd36b';cx.fillRect(x+goals[i].x/WW*mw-2,y+goals[i].y/WH*mh-2,4,4)}
+  cx.strokeStyle='#fff';cx.strokeRect(x+camX/WW*mw,y+camY/WH*mh,W/WW*mw,H/WH*mh)}
+ requestAnimationFrame(draw)
+}
+function hot(){var gl=goals[gi];if(!gl||mode!=='sky'||Date.now()-last<900)return;last=Date.now();
+ var d=Math.hypot(mx+camX-gl.x,my+camY-gl.y);
+ say(L()+(d<130?'Burning hot! Something is shining right here…':d<350?'Warm… the sky is humming.':d<800?'Cooler. Keep drifting…':'Cold. Drag the sky and explore far away.'))}
+function down(e){drag=true;px0=e.clientX;py0=e.clientY;moved=0;mx=e.clientX;my=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(x){}}
+function move(e){mx=e.clientX;my=e.clientY;if(mode!=='sky')return;
+ if(drag){var dx=e.clientX-px0,dy=e.clientY-py0;moved+=Math.abs(dx)+Math.abs(dy);camX=Math.max(0,Math.min(WW-W,camX-dx));camY=Math.max(0,Math.min(WH-H,camY-dy));px0=e.clientX;py0=e.clientY}
+ hot()}
+function up(e){var was=drag;drag=false;if(was&&moved<8)tap(e.clientX,e.clientY)}
+function tap(x,y){if(mode!=='sky')return;var gl=goals[gi],wx=x+camX,wy=y+camY;
+ if(Math.hypot(wx-gl.x,wy-gl.y)<55&&(gi<3||(rev&&tNow-revT>1.5))){bursts.push({x:gl.x,y:gl.y,t:performance.now()/1000});
+  if(gi===3){found=true;mode='found';say('You found it! Your star, Sam.');setTimeout(function(){show('s1')},3200);return}
+  gi++;segs.push({a:goals[gi-1],b:goals[gi],t0:performance.now()/1000});
+  say(gi<3?'A star lights up: the letter “'+letters[gi-1]+'”. '+L()+'Follow the stardust trail: the next one hides '+dirTo(goals[gi])+'.':'S · A · M — your name is written in the sky! One last star, the brightest, is hiding '+dirTo(goals[3])+'. Follow the stardust trail, it will appear in a special way.');return}
+ var best=null,bd=40;cascade.concat(stars.filter(function(s){return s.r>1.1})).forEach(function(s){var d=Math.hypot(s.x-wx,s.y-wy);if(d<bd){bd=d;best=s}});
+ if(best)say(facts[Math.floor(Math.random()*facts.length)])}
+cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(){drag=false});
+function show(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on')});if(id)document.getElementById(id).classList.add('on');document.getElementById('sky-ui').classList.toggle('on',id===null)}
+document.getElementById('go').onclick=function(){mode='sky';show(null);setTimeout(function(){if(gi===0&&!segs.length){segs.push({a:{x:OX+W/2,y:OY+H/2},b:goals[0],t0:performance.now()/1000});say('A faint trail of stardust appears… follow it.')}},30000)};
+document.getElementById('wd').onclick=function(){show('s2');cakeSetup()};
+// cake
+var cands=[],lit=0,mstream;
+function cakeSetup(){var c=document.getElementById('cake'),xs=[-34,-12,12,34];xs.forEach(function(x,i){var d=document.createElement('div');d.className='can';d.style.left='calc(50% + '+x+'px - 4px)';d.style.bottom=(206+(i%2?2:0))+'px';d.innerHTML='<div class="fl"></div><div class="sm"></div>';c.appendChild(d);cands.push(d)});lit=cands.length;
+ cands.forEach(function(d,i){d.onclick=function(){out(d)}})}
+function out(d){if(d.classList.contains('out'))return;d.classList.add('out');if(--lit<=0)done()}
+function blowAll(){cands.forEach(function(d,i){setTimeout(function(){out(d)},i*260)})}
+function done(){if(mstream)mstream.getTracks().forEach(function(t){t.stop()});
+ setTimeout(function(){document.getElementById('ct').textContent='Happy Birthday, Sam!';document.getElementById('cp').style.display='none';document.getElementById('br').style.display='none';var s=document.getElementById('smile');s.style.display='block';confetti()},900)}
+document.getElementById('blow').onclick=blowAll;
+document.getElementById('mic').onclick=function(){
+ navigator.mediaDevices&&navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){mstream=st;document.getElementById('cp').textContent='Now blow towards your microphone…';
+  var ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser(),src=ac.createMediaStreamSource(st);an.fftSize=256;src.connect(an);var b=new Uint8Array(an.frequencyBinCount);
+  (function lp(){an.getByteFrequencyData(b);var s=0;for(var i=0;i<b.length;i++)s+=b[i];if(s/b.length>38&&lit>0){blowAll();return}if(lit>0)requestAnimationFrame(lp)})()
+ }).catch(function(){document.getElementById('cp').textContent='No microphone, so use the Blow button'})};
+function confetti(){var cs=document.createElement('canvas');cs.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9';document.body.appendChild(cs);cs.width=W;cs.height=H;var c=cs.getContext('2d'),ps=[],cl=['#ffd36b','#ff8fb8','#8fd3ff','#b9a2ff','#fff'];
+ for(var i=0;i<160;i++)ps.push({x:rnd(0,W),y:rnd(-H,0),v:rnd(2,5),s:rnd(5,10),c:cl[i%5],r:rnd(0,6),w:rnd(-1,1)});
+ (function f(){c.clearRect(0,0,W,H);ps.forEach(function(p){p.y+=p.v;p.x+=p.w;p.r+=.1;if(p.y>H){p.y=-10}c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(0,0,p.s,p.s*.6);c.restore()});requestAnimationFrame(f)})()}
+var R,Sc,Cm,G,sm=[],hit=[];
+cakeSetup=function(){
+ var el=document.getElementById('c3d'),w=Math.min(innerWidth-20,440),h=Math.min(innerHeight*.5,400);
+ R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(dpr);R.setSize(w,h);el.appendChild(R.domElement);
+ Sc=new THREE.Scene();Cm=new THREE.PerspectiveCamera(40,w/h,.1,100);Cm.position.set(0,5.2,11.5);Cm.lookAt(0,1.7,0);
+ Sc.add(new THREE.AmbientLight(0xffffff,.6));var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,8,6);Sc.add(dl);
+ G=new THREE.Group();Sc.add(G);
+ function M(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r||.6})}
+ function cyl(r,hh,y,c){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hh,64),M(c));m.position.y=y;G.add(m);
+  var tp=new THREE.Mesh(new THREE.TorusGeometry(r,.13,12,64),M(0xffffff,.4));tp.rotation.x=Math.PI/2;tp.position.y=y+hh/2;G.add(tp);
+  for(var i=0;i<24;i++){var a=i/24*6.283,p=new THREE.Mesh(new THREE.SphereGeometry(.1,10,10),M(0xffffff,.3));p.position.set(Math.cos(a)*r,y-hh/2+.1,Math.sin(a)*r);G.add(p)}}
+ cyl(3.5,.15,-.08,0xf0f0f5);cyl(2.6,1.2,.6,0xff9cc2);cyl(1.9,1,1.7,0xffe08a);cyl(1.25,.9,2.65,0xb9a2ff);
+ cands=[];hit=[];
+ for(var i=0;i<5;i++){var a=i/5*6.283,x=Math.cos(a)*.7,z=Math.sin(a)*.7;
+  var c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.6,12),M(i%2?0x4fc3f7:0xff6f91));c.position.set(x,3.4,z);G.add(c);
+  var f=new THREE.Mesh(new THREE.SphereGeometry(.1,12,12),new THREE.MeshBasicMaterial({color:0xffb02e}));f.scale.set(1,1.9,1);f.position.set(x,3.85,z);G.add(f);
+  var l=new THREE.PointLight(0xffa844,.6,4);l.position.set(x,3.95,z);G.add(l);
+  var o={m:f,l:l,off:false,ph:i};f.userData.o=o;c.userData.o=o;hit.push(f,c);cands.push(o)}
+ lit=cands.length;
+ var drag=false,px=0,moved=0,ray=new THREE.Raycaster(),d=R.domElement;
+ d.onpointerdown=function(e){drag=true;px=e.clientX;moved=0};
+ addEventListener('pointerup',function(){drag=false});
+ d.onpointermove=function(e){if(drag){G.rotation.y+=(e.clientX-px)*.012;moved+=Math.abs(e.clientX-px);px=e.clientX}};
+ d.onclick=function(e){if(moved>6)return;var r=d.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),Cm);var h=ray.intersectObjects(hit);if(h.length)out(h[0].object.userData.o)};
+ (function lp(){var t=performance.now()/1000;if(!drag)G.rotation.y+=.004;
+  cands.forEach(function(o){if(!o.off){var s=1+.12*Math.sin(t*14+o.ph*2);o.m.scale.set(s,1.9*(1+.1*Math.cos(t*11+o.ph)),s);o.l.intensity=.5+.15*Math.sin(t*13+o.ph)}});
+  sm.forEach(function(s){s.position.y+=.02;s.scale.multiplyScalar(1.015);s.material.opacity-=.006});
+  R.render(Sc,Cm);requestAnimationFrame(lp)})()};
+out=function(o){if(o.off)return;o.off=true;o.m.visible=false;o.l.intensity=0;
+ for(var i=0;i<4;i++){var s=new THREE.Mesh(new THREE.SphereGeometry(.08,8,8),new THREE.MeshBasicMaterial({color:0xcccccc,transparent:true,opacity:.6}));s.position.set(o.m.position.x+(Math.random()-.5)*.1,3.9+i*.18,o.m.position.z);G.add(s);sm.push(s);(function(s){setTimeout(function(){G.remove(s);sm=sm.filter(function(x){return x!==s})},1000)})(s)}
+ if(--lit<=0)done()};
+blowAll=function(){cands.forEach(function(o,i){setTimeout(function(){out(o)},i*260)})};
+addEventListener('resize',rs);rs();requestAnimationFrame(draw);
+})();
+</script>
+</body></html>
